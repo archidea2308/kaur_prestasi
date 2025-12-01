@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin - Edit Data</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="auth.js"></script>
+    <style>
+      .editable {
+        padding: 0.5rem 0.5rem;
+        border: 1px solid #d1d5db;
+        border-radius: 0.375rem;
+        text-align: center;
+        outline: none;
+      }
+      .editable:focus {
+        outline: 2px solid #3b82f6;
+        box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+      }
+      .status-select {
+        padding: 0.5rem 0.5rem;
+        border: 1px solid #d1d5db;
+        border-radius: 0.375rem;
+        text-align: center;
+        font-size: 0.875rem;
+      }
+    </style>
+  </head>
+  <body class="bg-gray-50">
+    <header class="bg-blue-700 text-white p-4 shadow-md">
+      <div class="max-w-7xl mx-auto flex justify-between items-center">
+        <h1 class="text-2xl font-bold">Admin - Edit Data Prestasi</h1>
+        <button onclick="logout()" class="text-white hover:underline">
+          Logout
+        </button>
+      </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto p-6 space-y-6">
+      <div class="flex space-x-3">
+        <button
+          onclick="saveAll()"
+          class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">
+          💾 Simpan
+        </button>
+        <button
+          onclick="resetAll()"
+          class="bg-red-600 text-white px-4 py-2 rounded hover:bg-red-700">
+          🔄 Reset
+        </button>
+        <a
+          href="index.html"
+          class="bg-gray-600 text-white px-4 py-2 rounded hover:bg-gray-700"
+          >📊 Dashboard</a
+        >
+      </div>
+
+      <div class="bg-white rounded shadow overflow-x-auto">
+        <table class="min-w-full divide-y divide-gray-200">
+          <thead class="bg-gray-50">
+            <tr>
+              <th>No</th>
+              <th>Kategori</th>
+              <th>Jan</th>
+              <th>Feb</th>
+              <th>Mar</th>
+              <th>Apr</th>
+              <th>Mei</th>
+              <th>Jun</th>
+              <th>Jul</th>
+              <th>Ags</th>
+              <th>Sept</th>
+              <th>Okt</th>
+              <th>Nov</th>
+              <th>Des</th>
+              <th>Status</th>
+              <th>Total</th>
+              <th>Target</th>
+            </tr>
+          </thead>
+          <tbody id="adminTbody"></tbody>
+        </table>
+      </div>
+    </main>
+
+    <script src="script.js"></script>
+    <script>
+      // Pastikan hanya admin yang bisa akses
+      checkAuth();
+
+      // Data default
+      let data = [
+        {
+          no: 1,
+          kategori: "Prestasi",
+          jan: 1,
+          feb: 25,
+          mar: 16,
+          apr: 10,
+          mei: 8,
+          jun: 4,
+          jul: 10,
+          ags: 20,
+          sept: 29,
+          okt: 7,
+          nov: 0,
+          des: 0,
+          status: "✅",
+          total: 104,
+          target: 110,
+        },
+        {
+          no: 2,
+          kategori: "Kota",
+          jan: 0,
+          feb: 0,
+          mar: 0,
+          apr: 0,
+          mei: 0,
+          jun: 0,
+          jul: 0,
+          ags: 0,
+          sept: 0,
+          okt: 0,
+          nov: 0,
+          des: 0,
+          status: "✅",
+          total: 0,
+          target: 0,
+        },
+        {
+          no: 3,
+          kategori: "Provinsi",
+          jan: 0,
+          feb: 0,
+          mar: 0,
+          apr: 0,
+          mei: 0,
+          jun: 0,
+          jul: 0,
+          ags: 0,
+          sept: 0,
+          okt: 0,
+          nov: 0,
+          des: 0,
+          status: "✅",
+          total: 0,
+          target: 0,
+        },
+        {
+          no: 4,
+          kategori: "Nasional",
+          jan: 0,
+          feb: 0,
+          mar: 0,
+          apr: 0,
+          mei: 0,
+          jun: 0,
+          jul: 0,
+          ags: 0,
+          sept: 0,
+          okt: 0,
+          nov: 0,
+          des: 0,
+          status: "✅",
+          total: 0,
+          target: 0,
+        },
+        {
+          no: 5,
+          kategori: "Internasional",
+          jan: 0,
+          feb: 0,
+          mar: 0,
+          apr: 0,
+          mei: 0,
+          jun: 0,
+          jul: 0,
+          ags: 0,
+          sept: 0,
+          okt: 0,
+          nov: 0,
+          des: 0,
+          status: "✅",
+          total: 0,
+          target: 0,
+        },
+        {
+          no: 6,
+          kategori: "O-SAE",
+          jan: 0,
+          feb: 0,
+          mar: 0,
+          apr: 0,
+          mei: 0,
+          jun: 0,
+          jul: 0,
+          ags: 0,
+          sept: 0,
+          okt: 0,
+          nov: 0,
+          des: 0,
+          status: "✅",
+          total: 0,
+          target: 0,
+        },
+        {
+          no: 7,
+          kategori: "Informasi Lomba",
+          jan: 0,
+          feb: 0,
+          mar: 0,
+          apr: 0,
+          mei: 0,
+          jun: 0,
+          jul: 0,
+          ags: 0,
+          sept: 0,
+          okt: 0,
+          nov: 0,
+          des: 0,
+          status: "✅",
+          total: 0,
+          target: 0,
+        },
+        {
+          no: 8,
+          kategori: "Dispensasi Lomba",
+          jan: 0,
+          feb: 0,
+          mar: 0,
+          apr: 0,
+          mei: 0,
+          jun: 0,
+          jul: 0,
+          ags: 0,
+          sept: 0,
+          okt: 0,
+          nov: 0,
+          des: 0,
+          status: "✅",
+          total: 0,
+          target: 0,
+        },
+        {
+          no: 9,
+          kategori: "Portofolio Prestasi Siswa",
+          jan: 0,
+          feb: 0,
+          mar: 0,
+          apr: 0,
+          mei: 0,
+          jun: 0,
+          jul: 0,
+          ags: 0,
+          sept: 0,
+          okt: 0,
+          nov: 297,
+          des: 0,
+          status: "✅",
+          total: 297,
+          target: 1452,
+        },
+        {
+          no: 10,
+          kategori: "Ekskul Kehadiran",
+          jan: 0,
+          feb: 0,
+          mar: 0,
+          apr: 0,
+          mei: 0,
+          jun: 0,
+          jul: 0,
+          ags: 0,
+          sept: 0,
+          okt: 0,
+          nov: 0,
+          des: 0,
+          status: "✅",
+          total: 0,
+          target: 0,
+        },
+        {
+          no: 11,
+          kategori: "Ekskul Prestasi",
+          jan: 0,
+          feb: 0,
+          mar: 0,
+          apr: 0,
+          mei: 0,
+          jun: 0,
+          jul: 0,
+          ags: 0,
+          sept: 0,
+          okt: 0,
+          nov: 0,
+          des: 0,
+          status: "✅",
+          total: 0,
+          target: 0,
+        },
+      ];
+
+      function loadFromStorage() {
+        const saved = localStorage.getItem("prestasiData");
+        if (saved) data = JSON.parse(saved);
+      }
+
+      function renderTable() {
+  const tbody = document.getElementById('adminTbody');
+  tbody.innerHTML = '';
+
+  data.forEach((item, i) => {
+    const row = document.createElement('tr');
+    row.innerHTML = `
+      <td class="px-2 py-1 text-sm text-center whitespace-nowrap">${item.no}</td>
+      <td class="px-2 py-1 text-sm font-medium whitespace-nowrap">${item.kategori}</td>
+      <td class="px-2 py-1 text-sm text-center whitespace-nowrap">
+        <input type="number" class="editable w-12 text-center" value="${item.jan}" onchange="update(${i},'jan',this.value)"/>
+      </td>
+      <td class="px-2 py-1 text-sm text-center whitespace-nowrap">
+        <input type="number" class="editable w-12 text-center" value="${item.feb}" onchange="update(${i},'feb',this.value)"/>
+      </td>
+      <td class="px-2 py-1 text-sm text-center whitespace-nowrap">
+        <input type="number" class="editable w-12 text-center" value="${item.mar}" onchange="update(${i},'mar',this.value)"/>
+      </td>
+      <td class="px-2 py-1 text-sm text-center whitespace-nowrap">
+        <input type="number" class="editable w-12 text-center" value="${item.apr}" onchange="update(${i},'apr',this.value)"/>
+      </td>
+      <td class="px-2 py-1 text-sm text-center whitespace-nowrap">
+        <input type="number" class="editable w-12 text-center" value="${item.mei}" onchange="update(${i},'mei',this.value)"/>
+      </td>
+      <td class="px-2 py-1 text-sm text-center whitespace-nowrap">
+        <input type="number" class="editable w-12 text-center" value="${item.jun}" onchange="update(${i},'jun',this.value)"/>
+      </td>
+      <td class="px-2 py-1 text-sm text-center whitespace-nowrap">
+        <input type="number" class="editable w-12 text-center" value="${item.jul}" onchange="update(${i},'jul',this.value)"/>
+      </td>
+      <td class="px-2 py-1 text-sm text-center whitespace-nowrap">
+        <input type="number" class="editable w-12 text-center" value="${item.ags}" onchange="update(${i},'ags',this.value)"/>
+      </td>
+      <td class="px-2 py-1 text-sm text-center whitespace-nowrap">
+        <input type="number" class="editable w-12 text-center" value="${item.sept}" onchange="update(${i},'sept',this.value)"/>
+      </td>
+      <td class="px-2 py-1 text-sm text-center whitespace-nowrap">
+        <input type="number" class="editable w-12 text-center" value="${item.okt}" onchange="update(${i},'okt',this.value)"/>
+      </td>
+      <td class="px-2 py-1 text-sm text-center whitespace-nowrap">
+        <input type="number" class="editable w-12 text-center" value="${item.nov}" onchange="update(${i},'nov',this.value)"/>
+      </td>
+      <td class="px-2 py-1 text-sm text-center whitespace-nowrap">
+        <input type="number" class="editable w-12 text-center" value="${item.des}" onchange="update(${i},'des',this.value)"/>
+      </td>
+      <td class="px-2 py-1 text-sm text-center whitespace-nowrap">
+        <select class="status-select w-12 text-center" onchange="updateStatus(${i},this.value)">
+          <option value="✅" ${item.status === "✅" ? "selected" : ""}>✅</option>
+          <option value="⚠️" ${item.status === "⚠️" ? "selected" : ""}>⚠️</option>
+          <option value="❌" ${item.status === "❌" ? "selected" : ""}>❌</option>
+        </select>
+      </td>
+      <td class="px-2 py-1 text-sm font-bold text-center whitespace-nowrap">${item.total}</td>
+      <td class="px-2 py-1 text-sm text-center whitespace-nowrap">
+        <input type="number" class="editable w-12 text-center" value="${item.target}" onchange="update(${i},'target',this.value)"/>
+      </td>
+    `;
+    tbody.appendChild(row);
+  });
+}
+        const tbody = document.getElementById("adminTbody");
+        tbody.innerHTML = "";
+        data.forEach((item, i) => {
+          const row = document.createElement("tr");
+          row.innerHTML = `
+          <td>${item.no}</td>
+          <td class="font-medium">${item.kategori}</td>
+          <td><input type="number" class="editable" value="${
+            item.jan
+          }" onchange="update(${i},'jan',this.value)"/></td>
+          <td><input type="number" class="editable" value="${
+            item.feb
+          }" onchange="update(${i},'feb',this.value)"/></td>
+          <td><input type="number" class="editable" value="${
+            item.mar
+          }" onchange="update(${i},'mar',this.value)"/></td>
+          <td><input type="number" class="editable" value="${
+            item.apr
+          }" onchange="update(${i},'apr',this.value)"/></td>
+          <td><input type="number" class="editable" value="${
+            item.mei
+          }" onchange="update(${i},'mei',this.value)"/></td>
+          <td><input type="number" class="editable" value="${
+            item.jun
+          }" onchange="update(${i},'jun',this.value)"/></td>
+          <td><input type="number" class="editable" value="${
+            item.jul
+          }" onchange="update(${i},'jul',this.value)"/></td>
+          <td><input type="number" class="editable" value="${
+            item.ags
+          }" onchange="update(${i},'ags',this.value)"/></td>
+          <td><input type="number" class="editable" value="${
+            item.sept
+          }" onchange="update(${i},'sept',this.value)"/></td>
+          <td><input type="number" class="editable" value="${
+            item.okt
+          }" onchange="update(${i},'okt',this.value)"/></td>
+          <td><input type="number" class="editable" value="${
+            item.nov
+          }" onchange="update(${i},'nov',this.value)"/></td>
+          <td><input type="number" class="editable" value="${
+            item.des
+          }" onchange="update(${i},'des',this.value)"/></td>
+          <td>
+            <select class="status-select" onchange="updateStatus(${i},this.value)">
+              <option value="✅" ${
+                item.status === "✅" ? "selected" : ""
+              }>✅</option>
+              <option value="⚠️" ${
+                item.status === "⚠️" ? "selected" : ""
+              }>⚠️</option>
+              <option value="❌" ${
+                item.status === "❌" ? "selected" : ""
+              }>❌</option>
+            </select>
+          </td>
+          <td class="font-bold">${item.total}</td>
+          <td><input type="number" class="editable" value="${
+            item.target
+          }" onchange="update(${i},'target',this.value)"/></td>
+        `;
+          tbody.appendChild(row);
+        });
+      
+
+      function update(index, field, value) {
+        data[index][field] = parseFloat(value) || 0;
+        if (
+          [
+            "jan",
+            "feb",
+            "mar",
+            "apr",
+            "mei",
+            "jun",
+            "jul",
+            "ags",
+            "sept",
+            "okt",
+            "nov",
+            "des",
+          ].includes(field)
+        ) {
+          calcTotal(index);
+        }
+        save();
+      }
+
+      function updateStatus(index, value) {
+        data[index].status = value;
+        save();
+      }
+
+      function calcTotal(index) {
+        const item = data[index];
+        item.total =
+          item.jan +
+          item.feb +
+          item.mar +
+          item.apr +
+          item.mei +
+          item.jun +
+          item.jul +
+          item.ags +
+          item.sept +
+          item.okt +
+          item.nov +
+          item.des;
+        renderTable();
+      }
+
+      function save() {
+        localStorage.setItem("prestasiData", JSON.stringify(data));
+      }
+
+      function saveAll() {
+        save();
+        alert("✅ Data disimpan!");
+      }
+
+      function resetAll() {
+        if (confirm("Reset semua ke data awal?")) {
+          localStorage.removeItem("prestasiData");
+          location.reload();
+        }
+      }
+
+      // Init
+      document.addEventListener("DOMContentLoaded", () => {
+        loadFromStorage();
+        renderTable();
+      });
+    </script>
+  </body>
+</html>

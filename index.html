@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dashboard Kaur Prestasi</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="script.js" defer></script>
+  <style>
+    .status-cell::before {
+      content: attr(data-status);
+    }
+  </style>
+</head>
+<body class="bg-gray-50">
+
+  <!-- Notifikasi -->
+  <div id="notification" class="hidden max-w-7xl mx-auto px-6 py-3 bg-yellow-100 text-yellow-800 rounded-lg shadow-md flex items-center justify-between">
+    <div class="flex items-center">
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" viewBox="0 0 20 20" fill="currentColor">
+        <path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v3a1 1 0 002 0V5a1 1 0 00-1-1z" clip-rule="evenodd" />
+      </svg>
+      <span id="notif-text"></span>
+    </div>
+    <button onclick="document.getElementById('notification').classList.add('hidden')" class="text-yellow-600 hover:text-yellow-800">
+      <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+      </svg>
+    </button>
+  </div>
+
+  <!-- Header -->
+  <header class="bg-blue-700 text-white p-4 shadow-md">
+    <div class="max-w-7xl mx-auto flex justify-between items-center">
+      <h1 class="text-2xl font-bold">Dashboard Prestasi Siswa</h1>
+      <a href="login.html" class="text-white hover:underline">Login Admin</a>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto p-6 space-y-8">
+    <!-- Ringkasan -->
+    <section class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div class="bg-white p-4 rounded shadow text-center">
+        <h3 class="text-sm font-medium text-gray-500">Total Prestasi</h3>
+        <p class="text-2xl font-bold text-blue-600" id="totalPrestasi">104</p>
+      </div>
+      <div class="bg-white p-4 rounded shadow text-center">
+        <h3 class="text-sm font-medium text-gray-500">Target</h3>
+        <p class="text-2xl font-bold text-green-600" id="target">110</p>
+      </div>
+      <div class="bg-white p-4 rounded shadow text-center">
+        <h3 class="text-sm font-medium text-gray-500">Portofolio Siswa</h3>
+        <p class="text-2xl font-bold text-purple-600" id="portofolio">297</p>
+      </div>
+    </section>
+
+    <!-- Grafik -->
+    <section>
+      <h2 class="text-xl font-semibold mb-4">Prestasi per Bulan</h2>
+      <div class="bg-white p-4 rounded shadow">
+        <canvas id="monthlyChart" height="100"></canvas>
+      </div>
+    </section>
+
+    <!-- Tabel Data -->
+    <section>
+      <h2 class="text-xl font-semibold mb-4">Data Prestasi & Aktivitas</h2>
+      <div class="bg-white rounded shadow overflow-x-auto">
+        <table class="min-w-full divide-y divide-gray-200">
+          <thead class="bg-gray-50">
+            <tr>
+              <th>No</th><th>Kategori</th>
+              <th>Jan</th><th>Feb</th><th>Mar</th><th>Apr</th><th>Mei</th><th>Jun</th>
+              <th>Jul</th><th>Ags</th><th>Sept</th><th>Okt</th><th>Nov</th><th>Des</th>
+              <th>Status</th><th>Total</th><th>Target</th>
+            </tr>
+          </thead>
+          <tbody id="dataTbody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

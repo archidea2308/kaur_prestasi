@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Login Admin</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 flex items-center justify-center min-h-screen">
+
+  <div class="bg-white p-8 rounded-lg shadow-lg w-full max-w-md">
+    <h1 class="text-2xl font-bold text-center text-gray-800 mb-6">Login Admin Prestasi</h1>
+
+    <form id="loginForm" class="space-y-4">
+      <div>
+        <label class="block text-sm font-medium text-gray-700">Username</label>
+        <input
+          type="text"
+          id="username"
+          class="w-full px-3 py-2 border rounded focus:ring-2 focus:ring-blue-500"
+          placeholder="admin"
+          required
+        />
+      </div>
+      <div>
+        <label class="block text-sm font-medium text-gray-700">Password</label>
+        <input
+          type="password"
+          id="password"
+          class="w-full px-3 py-2 border rounded focus:ring-2 focus:ring-blue-500"
+          placeholder="••••••••"
+          required
+        />
+      </div>
+
+      <div id="error" class="text-red-600 text-sm hidden"></div>
+
+      <button
+        type="submit"
+        class="w-full bg-blue-600 text-white py-2 rounded hover:bg-blue-700 transition"
+      >
+        Login
+      </button>
+    </form>
+
+    <div class="mt-4 text-center text-sm text-gray-500">
+      Username: <code>admin</code> | Password: <code>prestasi2025</code>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById('loginForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const user = document.getElementById('username').value;
+      const pass = document.getElementById('password').value;
+      const error = document.getElementById('error');
+
+      // Username & password hardcoded (untuk demo)
+      if (user === 'admin' && pass === 'prestasi2025') {
+        localStorage.setItem('adminLoggedIn', 'true');
+        window.location.href = 'admin.html';
+      } else {
+        error.textContent = 'Username atau password salah';
+        error.classList.remove('hidden');
+      }
+    });
+  </script>
+</body>
+</html>
